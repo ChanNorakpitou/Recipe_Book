@@ -1,14 +1,26 @@
+
+import { useRef } from "react";
 import Discover from "./pages/Discover";
+import ScrollHideHeader from "./components/useScrollHideHeader";
+import { useGravityScroll } from "./hooks/useGravityScroll";
 
 export default function App() {
+  const mainRef = useRef(null);
+
+  // Activate gravity scrolling
+  useGravityScroll(mainRef);
+
   return (
-    <div className="rb">
-      <header className="rb-head">
-        <h1>My Recipe Book</h1>
-      </header>
-      <main className="page">
+    <div className="app-shell">
+
+      {/* Animated header */}
+      <ScrollHideHeader />
+
+      {/* Main content */}
+      <main className="app-main" ref={mainRef}>
         <Discover />
       </main>
+
     </div>
   );
 }
