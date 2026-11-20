@@ -1,7 +1,7 @@
 
 import { usePlanner } from "../context/PlannerContext";
 import usePersistentState from "../hooks/usePersistentState";
-import "./Shopping.css";
+
 
 function Shopping() {
   const { planner } = usePlanner();
