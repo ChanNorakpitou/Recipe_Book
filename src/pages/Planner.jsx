@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import { usePlanner } from "../context/PlannerContext";
-import "./Planner.css";
 
 function Planner() {
   const { planner, days, mealTypes, addMeal, removeMeal } = usePlanner();

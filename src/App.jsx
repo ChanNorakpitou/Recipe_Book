@@ -134,12 +134,19 @@ function RoutedApp() {
   );
 }
 
-export default function App() {
-  return (
-    <RecipeProvider>
-      <PlannerProvider>
-        <RoutedApp />
-      </PlannerProvider>
-    </RecipeProvider>
-  );
-}
+// import { PlannerProvider } from "./context/PlannerContext";
+// import Planner from "./pages/Planner";
+// import Shopping from "./pages/Shopping";
+
+// function App() {
+//   return (
+//     <PlannerProvider>
+//       <>
+//         <Planner />
+//         <Shopping />
+//       </>
+//     </PlannerProvider>
+//   );
+// }
+
+// export default App;
