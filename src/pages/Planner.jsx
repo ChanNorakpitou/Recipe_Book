@@ -1,9 +1,9 @@
 
 import { useState } from "react";
-import { usePlanner } from "../context/PlannerContext";
+import { useRecipes } from "../context/RecipeContext";
 
 function Planner() {
-  const { planner, days, mealTypes, addMeal, removeMeal } = usePlanner();
+  const { planner, days, mealTypes, addMeal, removeMeal } = useRecipes();
 
   const [selectedDay, setSelectedDay] = useState("Monday");
   const [selectedMeal, setSelectedMeal] = useState("Breakfast");
@@ -138,7 +138,7 @@ function Planner() {
 
                   {planner[day]?.[meal] ? (
                     <div className="planned-recipe">
-                      <p>{planner[day][meal].name}</p>
+                      <p>{planner[day][meal].title || planner[day][meal].name}</p>
 
                       <div className="recipe-details">
                         {planner[day][meal].prepTime > 0 && (
@@ -166,9 +166,11 @@ function Planner() {
 
                       <button
                         type="button"
+                        className="remove-recipe-btn"
                         onClick={() => removeMeal(day, meal)}
+                        title="Remove planned meal"
                       >
-                        Remove
+                        ×
                       </button>
                     </div>
                   ) : (

@@ -1,26 +1,31 @@
 
-import { usePlanner } from "../context/PlannerContext";
+import { useRecipes } from "../context/RecipeContext";
 import usePersistentState from "../hooks/usePersistentState";
 
 
 function Shopping() {
-  const { planner } = usePlanner();
+  const {
+  planner,
+  shoppingRecipes,
+  removeShoppingRecipe
+} = useRecipes();
 
   const [checkedItems, setCheckedItems] = usePersistentState(
     "checkedMealIngredients",
     []
   );
 
+
   const recipeGroups = [];
 
   Object.entries(planner).forEach(([day, meals]) => {
     Object.entries(meals).forEach(([mealType, recipe]) => {
       if (recipe && recipe.ingredients) {
-        const groupId = `${day}-${mealType}-${recipe.name}`;
+        const groupId = `${day}-${mealType}-${recipe.id || recipe.title || recipe.name}`;
 
         recipeGroups.push({
           id: groupId,
-          name: recipe.name,
+          name: recipe.title || recipe.name,
           day,
           mealType,
           ingredients: recipe.ingredients.map((ingredient, index) => ({
@@ -31,6 +36,24 @@ function Shopping() {
       }
     });
   });
+
+  shoppingRecipes.forEach((recipe) => {
+    if (recipe && recipe.ingredients) {
+      const groupId = `shopping-${recipe.id}`;
+
+      recipeGroups.push({
+        id: groupId,
+        name: recipe.title || recipe.name,
+        day: "Saved recipe",
+        mealType: "Shopping list",
+        ingredients: recipe.ingredients.map((ingredient, index) => ({
+          id: `${groupId}-${index}-${ingredient.toLowerCase()}`,
+          name: ingredient
+        }))
+      });
+    }
+  });
+
 
   function toggleItem(itemId) {
     if (checkedItems.includes(itemId)) {
@@ -131,10 +154,23 @@ function Shopping() {
                       </span>
                     </label>
 
-                    <span className={isCompleted ? "recipe-completed" : "recipe-progress"}>
-                      {completedCount}/{group.ingredients.length}
-                      {isCompleted ? " Completed" : " Purchased"}
-                    </span>
+                    <div className="recipe-header-actions">
+                      <span className={isCompleted ? "recipe-completed" : "recipe-progress"}>
+                        {completedCount}/{group.ingredients.length}
+                        {isCompleted ? " Completed" : " Purchased"}
+                      </span>
+
+                      {group.day === "Saved recipe" && (
+                        <button
+                          type="button"
+                          className="remove-recipe-btn"
+                          onClick={() => removeShoppingRecipe(group.id.replace("shopping-", ""))}
+                          title="Remove recipe"
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <p className="recipe-meal-info">
@@ -173,7 +209,7 @@ function Shopping() {
           <div className="empty-shopping">
             <h3>Your shopping list is empty</h3>
             <p>
-              Add recipes to your Weekly Planner to see their ingredients here.
+              Add recipes through Discover or your Weekly Planner to see their ingredients here.
             </p>
           </div>
         )}

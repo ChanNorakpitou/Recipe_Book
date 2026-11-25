@@ -1863,3 +1863,41 @@ APP NAVIGATION, RECIPE ACTIONS AND ADDITIONAL VIEWS
   text-decoration: line-through;
   color: #aaa;
 }
+
+
+/* Remove Recipe Button */
+.recipe-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.remove-recipe-btn {
+  border: 1px solid var(--border-stone);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 20px;
+  font-weight: 600;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.remove-recipe-btn:hover {
+  color: white;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.planned-recipe {
+  position: relative;
+}
+
+.planned-recipe .remove-recipe-btn {
+  margin-top: 5px;
+}
