@@ -138,15 +138,14 @@ function RoutedApp() {
 // import Planner from "./pages/Planner";
 // import Shopping from "./pages/Shopping";
 
-// function App() {
-//   return (
-//     <PlannerProvider>
-//       <>
-//         <Planner />
-//         <Shopping />
-//       </>
-//     </PlannerProvider>
-//   );
-// }
+function App() {
+  return (
+    <RecipeProvider>
+      <PlannerProvider>
+        <RoutedApp />
+      </PlannerProvider>
+    </RecipeProvider>
+  );
+}
 
-// export default App;
+export default App;

@@ -748,6 +748,7 @@ color: var(--ink-muted);
 
 /* ==========================================================================
 APP NAVIGATION, RECIPE ACTIONS AND ADDITIONAL VIEWS
+*/
 .scroll-header {
   position: fixed;
   inset: 0 0 auto;
@@ -1234,6 +1235,7 @@ APP NAVIGATION, RECIPE ACTIONS AND ADDITIONAL VIEWS
 
 /* =========================================
    DISCOVER SEARCH AND FILTER SYSTEM
+*/
 
 .recipe-search-panel {
   margin: 1.8rem 0 2.2rem;
@@ -1346,6 +1348,7 @@ APP NAVIGATION, RECIPE ACTIONS AND ADDITIONAL VIEWS
   border-radius: 0.7rem;
   color: var(--ink-primary);
   font-size: 0.88rem;
+}
 
 /* ========================================================================== 
    WEEKLY PLANNER STYLES
