@@ -164,7 +164,15 @@ function Shopping() {
                         <button
                           type="button"
                           className="remove-recipe-btn"
-                          onClick={() => removeShoppingRecipe(group.id.replace("shopping-", ""))}
+                          onClick={() => {
+                            setCheckedItems((current) =>
+                              current.filter(
+                                (id) => !group.ingredients.some((ingredient) => ingredient.id === id)
+                              )
+                            );
+
+                            removeShoppingRecipe(group.id.replace("shopping-", ""));
+                          }}
                           title="Remove recipe"
                         >
                           ×
