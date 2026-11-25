@@ -6,7 +6,6 @@ import Shopping from "./pages/Shopping";
 import Liked from "./pages/Liked";
 import RecipeDetails from "./pages/RecipeDetails";
 import ScrollHideHeader from "./components/useScrollHideHeader";
-import ThemeProvider from "./components/theme-provider";
 import { useGravityScroll } from "./hooks/useGravityScroll";
 import { RecipeProvider } from "./context/RecipeContext";
 import { ThemeProvider } from "./components/theme-provider";
