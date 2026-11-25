@@ -6,8 +6,10 @@ import Shopping from "./pages/Shopping";
 import Liked from "./pages/Liked";
 import RecipeDetails from "./pages/RecipeDetails";
 import ScrollHideHeader from "./components/useScrollHideHeader";
+import ThemeProvider from "./components/theme-provider";
 import { useGravityScroll } from "./hooks/useGravityScroll";
 import { RecipeProvider } from "./context/RecipeContext";
+import { ThemeProvider } from "./components/theme-provider";
 
 const NAV_ITEMS = [
   { path: "/discover", label: "Discover" },
@@ -140,11 +142,13 @@ function RoutedApp() {
 
 function App() {
   return (
+    <ThemeProvider>
     <RecipeProvider>
       <PlannerProvider>
         <RoutedApp />
       </PlannerProvider>
     </RecipeProvider>
+    </ThemeProvider>
   );
 }
 
