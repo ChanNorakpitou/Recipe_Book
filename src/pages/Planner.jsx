@@ -166,9 +166,11 @@ function Planner() {
 
                       <button
                         type="button"
+                        className="remove-recipe-btn"
                         onClick={() => removeMeal(day, meal)}
+                        title="Remove planned meal"
                       >
-                        Remove
+                        ×
                       </button>
                     </div>
                   ) : (

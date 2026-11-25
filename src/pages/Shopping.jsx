@@ -4,7 +4,11 @@ import usePersistentState from "../hooks/usePersistentState";
 
 
 function Shopping() {
-  const { planner, shoppingRecipes } = useRecipes();
+  const {
+  planner,
+  shoppingRecipes,
+  removeShoppingRecipe
+} = useRecipes();
 
   const [checkedItems, setCheckedItems] = usePersistentState(
     "checkedMealIngredients",
@@ -150,10 +154,23 @@ function Shopping() {
                       </span>
                     </label>
 
-                    <span className={isCompleted ? "recipe-completed" : "recipe-progress"}>
-                      {completedCount}/{group.ingredients.length}
-                      {isCompleted ? " Completed" : " Purchased"}
-                    </span>
+                    <div className="recipe-header-actions">
+                      <span className={isCompleted ? "recipe-completed" : "recipe-progress"}>
+                        {completedCount}/{group.ingredients.length}
+                        {isCompleted ? " Completed" : " Purchased"}
+                      </span>
+
+                      {group.day === "Saved recipe" && (
+                        <button
+                          type="button"
+                          className="remove-recipe-btn"
+                          onClick={() => removeShoppingRecipe(group.id.replace("shopping-", ""))}
+                          title="Remove recipe"
+                        >
+                          ×
+                        </button>
+                      )}
+                    </div>
                   </div>
 
                   <p className="recipe-meal-info">
