@@ -6,7 +6,7 @@ import Shopping from "./pages/Shopping";
 import Liked from "./pages/Liked";
 import RecipeDetails from "./pages/RecipeDetails";
 import ScrollHideHeader from "./components/useScrollHideHeader";
-import { useGravityScroll } from "./hooks/useGravityScroll";
+// import { useGravityScroll } from "./hooks/useGravityScroll";
 import { RecipeProvider } from "./context/RecipeContext";
 
 const NAV_ITEMS = [
@@ -21,10 +21,10 @@ function getCurrentRoute() {
 }
 
 function RoutedApp() {
-  const mainRef = useRef(null);
+  // const mainRef = useRef(null);
   const [route, setRoute] = useState(getCurrentRoute);
   const [menuOpen, setMenuOpen] = useState(false);
-  useGravityScroll(mainRef);
+  // useGravityScroll(mainRef);
 
   useEffect(() => {
     const handleRouteChange = () => {
@@ -126,7 +126,7 @@ function RoutedApp() {
       </aside>
 
       <ScrollHideHeader onToggleMenu={() => setMenuOpen((prev) => !prev)} />
-      <main className="app-main" ref={mainRef} key={route}>
+      <main className="app-main" key={route}>
         {page}
       </main>
       <footer className="app-footer">Made for everyday cooking · Recipe data from TheMealDB</footer>
