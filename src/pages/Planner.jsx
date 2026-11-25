@@ -1,10 +1,14 @@
 
 import { useState } from "react";
+import usePersistentState from "../hooks/usePersistentState";
 import { useRecipes } from "../context/RecipeContext";
 
 function Planner() {
   const { planner, days, mealTypes, addMeal, removeMeal } = useRecipes();
-
+  const [checkedItems, setCheckedItems] = usePersistentState(
+  "checkedMealIngredients",
+  []
+);
   const [selectedDay, setSelectedDay] = useState("Monday");
   const [selectedMeal, setSelectedMeal] = useState("Breakfast");
   const [recipeName, setRecipeName] = useState("");
@@ -44,6 +48,24 @@ function Planner() {
     setIngredients("");
     setPrepTime("");
     setCookTime("");
+  }
+    function handleRemoveMeal(day, meal) {
+    const recipe = planner[day]?.[meal];
+
+    if (recipe?.ingredients) {
+      const groupId = `${day}-${meal}-${recipe.id || recipe.title || recipe.name}`;
+
+      const ingredientIds = recipe.ingredients.map(
+        (ingredient, index) =>
+          `${groupId}-${index}-${ingredient.toLowerCase()}`
+      );
+
+      setCheckedItems((current) =>
+        current.filter((id) => !ingredientIds.includes(id))
+      );
+    }
+
+    removeMeal(day, meal);
   }
 
   return (
@@ -167,7 +189,7 @@ function Planner() {
                       <button
                         type="button"
                         className="remove-recipe-btn"
-                        onClick={() => removeMeal(day, meal)}
+                        onClick={() => handleRemoveMeal(day, meal)}
                         title="Remove planned meal"
                       >
                         ×
