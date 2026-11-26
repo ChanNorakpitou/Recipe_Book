@@ -1,10 +1,14 @@
 
 import { useState } from "react";
-import { usePlanner } from "../context/PlannerContext";
+import usePersistentState from "../hooks/usePersistentState";
+import { useRecipes } from "../context/RecipeContext";
 
 function Planner() {
-  const { planner, days, mealTypes, addMeal, removeMeal } = usePlanner();
-
+  const { planner, days, mealTypes, addMeal, removeMeal } = useRecipes();
+  const [checkedItems, setCheckedItems] = usePersistentState(
+  "checkedMealIngredients",
+  []
+);
   const [selectedDay, setSelectedDay] = useState("Monday");
   const [selectedMeal, setSelectedMeal] = useState("Breakfast");
   const [recipeName, setRecipeName] = useState("");
@@ -44,6 +48,24 @@ function Planner() {
     setIngredients("");
     setPrepTime("");
     setCookTime("");
+  }
+    function handleRemoveMeal(day, meal) {
+    const recipe = planner[day]?.[meal];
+
+    if (recipe?.ingredients) {
+      const groupId = `${day}-${meal}-${recipe.id || recipe.title || recipe.name}`;
+
+      const ingredientIds = recipe.ingredients.map(
+        (ingredient, index) =>
+          `${groupId}-${index}-${ingredient.toLowerCase()}`
+      );
+
+      setCheckedItems((current) =>
+        current.filter((id) => !ingredientIds.includes(id))
+      );
+    }
+
+    removeMeal(day, meal);
   }
 
   return (
@@ -138,7 +160,7 @@ function Planner() {
 
                   {planner[day]?.[meal] ? (
                     <div className="planned-recipe">
-                      <p>{planner[day][meal].name}</p>
+                      <p>{planner[day][meal].title || planner[day][meal].name}</p>
 
                       <div className="recipe-details">
                         {planner[day][meal].prepTime > 0 && (
@@ -166,9 +188,11 @@ function Planner() {
 
                       <button
                         type="button"
-                        onClick={() => removeMeal(day, meal)}
+                        className="remove-recipe-btn"
+                        onClick={() => handleRemoveMeal(day, meal)}
+                        title="Remove planned meal"
                       >
-                        Remove
+                        ×
                       </button>
                     </div>
                   ) : (
