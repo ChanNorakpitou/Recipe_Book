@@ -1,0 +1,115 @@
+
+/* Navigation header */
+
+.scroll-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-stone);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.scroll-header-inner {
+    max-width: 80rem;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* Branding */
+
+.brand-link {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--ink-primary);
+    text-decoration: none;
+}
+
+/* Navigation */
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-nav a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-stone);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+}
+
+/* Mobile navigation */
+
+@media (max-width: 850px) {
+    .scroll-header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding: 10px 16px;
+        gap: 8px;
+    }
+
+    .brand-link {
+        font-size: 24px;
+    }
+
+    .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .header-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        overflow-x: auto;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    .header-nav a {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}

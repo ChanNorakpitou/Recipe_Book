@@ -180,17 +180,6 @@ export default function Discover() {
             Discover dishes
           </h2>
 
-          <p className="discover-subtitle">
-            Find something delicious from{" "}
-            <a
-              className="discover-link"
-              href="https://www.themealdb.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              TheMealDB
-            </a>.
-          </p>
 
         </div>
       </div>

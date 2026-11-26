@@ -1,150 +1,113 @@
-"use client"
+"use client";
 
-import { motion, useScroll, useMotionValueEvent } from "motion/react"
-import { useState } from "react"
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
+import { useState, useEffect } from "react";
 
-export default function ScrollHideHeader() {
-    const { scrollY } = useScroll()
-    const [hidden, setHidden] = useState(false)
+export default function ScrollHideHeader({ route }) {
+    const { scrollY } = useScroll();
+    const [hidden, setHidden] = useState(false);
 
-    useMotionValueEvent(scrollY, "change", (current) => {
-        const previous = scrollY.getPrevious() ?? 0
-        if (current > previous && current > 150) {
-            setHidden(true)
-        } else {
-            setHidden(false)
+    // Theme preference
+    const [theme, setTheme] = useState(() => {
+        const saved = localStorage.getItem("recipe-theme");
+
+        if (saved === "light" || saved === "dark") {
+            return saved;
         }
-    })
 
-    
-}
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    });
 
-function MotionLogo({ className }) {
+    // Apply theme to the entire website
+    useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("recipe-theme", theme);
+    }, [theme]);
+
+    function toggleTheme() {
+        setTheme(previous =>
+            previous === "light" ? "dark" : "light"
+        );
+    }
+
+    // Original scroll-hide animation
+    useMotionValueEvent(scrollY, "change", (current) => {
+        const previous = scrollY.getPrevious() ?? 0;
+
+        if (current > previous && current > 150) {
+            setHidden(true);
+        } else {
+            setHidden(false);
+        }
+    });
+
+    const links = [
+        { path: "/discover", label: "Discover" },
+        { path: "/liked", label: "Liked Recipes" },
+        { path: "/planner", label: "Planner" },
+        { path: "/shopping", label: "Shopping List" }
+    ];
+
     return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 1260 454"
-            className={className}
-            fill="currentColor"
+        <motion.header
+            className="scroll-header"
+            initial={false}
+            animate={{ y: hidden ? "-100%" : "0%" }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
         >
-            <path d="M475.753 0L226.8 453.6L0 453.6L194.392 99.4116C224.526 44.5081 299.724 0 362.353 0L475.753 0Z" />
-            <path d="M1031.93 113.4C1031.93 50.7709 1082.7 0 1145.33 0C1207.96 0 1258.73 50.7709 1258.73 113.4C1258.73 176.029 1207.96 226.8 1145.33 226.8C1082.7 226.8 1031.93 176.029 1031.93 113.4Z" />
-            <path d="M518.278 0L745.078 0L496.125 453.6L269.325 453.6L518.278 0Z" />
-            <path d="M786.147 0L1012.95 0L818.555 354.188C788.422 409.092 713.223 453.6 650.594 453.6L537.194 453.6L786.147 0Z" />
-        </svg>
-    )
-}
+            <div className="scroll-header-inner">
 
-/**
- * ==============   Styles   ================
- */
+                <a href="#/discover" className="brand-link">
+                    CookBook
+                </a>
 
-function StyleSheet() {
-    return (
-        <style>{`
-            #example {
-                height: auto;
-                overflow: visible;
-            }
+                <nav className="header-nav" aria-label="Main navigation">
+                    {links.map(link => (
+                        <a
+                            key={link.path}
+                            href={`#${link.path}`}
+                            className={route === link.path ? "active" : ""}
+                            aria-current={route === link.path ? "page" : undefined}
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
 
-            .header {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                padding-top: 80px;
-                background: rgba(11, 16, 17, 0.9);
-                border-bottom: 1px solid var(--border);
-                z-index: 100;
-                backdrop-filter: blur(12px);
-            }
+                <button
+                    type="button"
+                    className="theme-toggle"
+                    onClick={toggleTheme}
+                    aria-label={theme === "light"
+                        ? "Switch to dark mode"
+                        : "Switch to light mode"}
+                    title={theme === "light" ? "Dark mode" : "Light mode"}
+                >
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        {theme === "light" ? (
+                            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+                        ) : (
+                            <>
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+                            </>
+                        )}
+                    </svg>
+                </button>
 
-            .header-content {
-                max-width: 900px;
-                margin: 0 auto;
-                height: 60px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 0 24px;
-            }
-
-            .logo {
-                display: flex;
-                align-items: center;
-                color: var(--white);
-            }
-
-            .logo-icon {
-                height: 18px;
-                width: auto;
-            }
-
-            nav {
-                display: flex;
-                gap: 32px;
-            }
-
-            nav a {
-                color: var(--white);
-                text-decoration: none;
-                font-size: 14px;
-                opacity: 0.6;
-                transition: opacity 0.2s;
-            }
-
-            nav a:hover {
-                opacity: 1;
-            }
-
-            .content {
-                padding-top: 140px;
-            }
-
-            .hero {
-                height: 40vh;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                text-align: center;
-                padding: 20px;
-            }
-
-            .hero p {
-                font-size: 16px;
-                color: var(--white);
-                margin: 0;
-            }
-
-            .placeholder-section {
-                height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .placeholder-logo {
-                width: clamp(200px, 40vw, 400px);
-                height: auto;
-                color: var(--white);
-                opacity: 0.04;
-            }
-
-            @media (max-width: 600px) {
-                nav {
-                    gap: 20px;
-                }
-
-                nav a {
-                    font-size: 13px;
-                }
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                .header {
-                    transition: none;
-                }
-            }
-        `}</style>
-    )
+            </div>
+        </motion.header>
+    );
 }

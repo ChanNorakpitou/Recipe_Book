@@ -1,0 +1,65 @@
+/* Modern shared components */
+
+.discover-btn,
+.btn.primary {
+    background: var(--accent-solid);
+    border: 1px solid var(--accent-solid);
+    color: var(--on-accent);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.discover-btn:hover:not(:disabled),
+.btn.primary:hover:not(:disabled) {
+    background: var(--accent-solid-hover);
+    color: var(--on-accent);
+    border-color: var(--accent-solid-hover);
+}
+
+.btn,
+.field,
+.chip {
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border-color: var(--border-stone);
+}
+
+.chip.on {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+}
+
+.discover-badge {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+}
+
+.saved-empty,
+.placeholder-card {
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border-color: var(--border-stone);
+}
+
+.skeleton-line,
+.skeleton-media {
+    background: var(--bg-oat);
+}
+
+.error-box {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.field:focus-visible,
+.btn:focus-visible,
+.chip:focus-visible {
+    outline: 2px solid var(--accent-terracotta);
+    outline-offset: 3px;
+}

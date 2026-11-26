@@ -1,0 +1,32 @@
+/* Liked Recipes page */
+
+.saved-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.saved-page-header {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    border-radius: 1.5rem;
+    padding: 2rem;
+}
+
+.saved-page-header h1 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.saved-page-header p {
+    color: var(--ink-secondary);
+    line-height: 1.7;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+    .saved-page-header {
+        padding: 1.35rem;
+    }
+}

@@ -1,0 +1,198 @@
+/* Weekly Planner page */
+
+.planned-recipe-image {
+    display: block;
+    width: 100%;
+    max-width: 10rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.6rem;
+    margin: 0.5rem 0;
+}
+
+.planner-page {
+    background: #faf7f2;
+    min-height: 100vh;
+    padding: 35px;
+    color: #2d2926;
+}
+
+.planner-header {
+    margin-bottom: 30px;
+}
+
+.planner-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.planner-header p {
+    color: #8b817b;
+}
+
+/* Planner form */
+
+.planner-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    border: 1px solid #eadbd0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.planner-form h2 {
+    margin-bottom: 10px;
+}
+
+.planner-form label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.planner-form input,
+.planner-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #eadbd0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #2d2926;
+}
+
+.planner-form input:focus,
+.planner-form select:focus {
+    outline: none;
+    border-color: #e85e3b;
+}
+
+.planner-form button {
+    background: #e85e3b;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.planner-form button:hover {
+    background: #d64e30;
+}
+
+/* Weekly calendar */
+
+.weekly-plan h2 {
+    margin-bottom: 20px;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.day-card {
+    background: #fff;
+    border: 1px solid #eadbd0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.day-card h3 {
+    color: #e85e3b;
+    margin-bottom: 15px;
+}
+
+.meal-slot {
+    border-top: 1px solid #f0e5dd;
+    padding: 12px 0;
+}
+
+.meal-slot h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.planned-recipe p {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.recipe-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 8px 0;
+    font-size: 12px;
+    color: #8b817b;
+}
+
+.recipe-details span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.planned-recipe button {
+    background: #fff0e5;
+    color: #e85e3b;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.planned-recipe button:hover {
+    background: #ffe2d1;
+}
+
+.empty-meal {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* Notifications */
+
+.planner-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #e85e3b;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .planner-page {
+        padding: 20px;
+    }
+
+    .days-grid {
+        grid-template-columns: 1fr;
+    }
+}

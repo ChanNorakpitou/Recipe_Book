@@ -1,0 +1,434 @@
+/* Recipe grid */
+
+.meal-grid,
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Recipe cards */
+
+.meal-card,
+.card {
+    position: relative;
+    background: var(--bg-surface);
+    border-radius: 1rem;
+    border: 1px solid var(--border-stone);
+    box-shadow: 0 4px 20px -4px rgba(35, 31, 29, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-card:hover,
+.card:hover {
+    box-shadow: 0 14px 30px -6px rgba(35, 31, 29, 0.12);
+}
+
+/* Recipe images */
+
+.meal-media {
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-oat);
+}
+
+.meal-img,
+.card-img {
+    width: 100%;
+    height: 13rem;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meal-card:hover .meal-img,
+.card:hover .card-img {
+    transform: scale(1.05);
+}
+
+.meal-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #D95D39, #E59A3C, #4A6B53);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-surface);
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.meal-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(35, 31, 29, 0.5),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+/* Recipe badges */
+
+.meal-pills {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.meal-pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(255, 253, 249, 0.95);
+    color: var(--ink-primary);
+    border: 1px solid rgba(232, 224, 212, 0.8);
+}
+
+.meal-pill-dark {
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(35, 31, 29, 0.75);
+    color: var(--bg-surface);
+}
+
+/* Recipe information */
+
+.meal-body,
+.card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.meal-title,
+.card-body h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 0;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.meal-card:hover .meal-title,
+.card:hover .card-body h3 {
+    color: var(--accent-terracotta);
+}
+
+/* Gravity scrolling animation */
+
+.velocity-card {
+    transform: translate3d(
+        0,
+        calc(var(--scroll-vel, 0px) * -0.45),
+        0
+    );
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.velocity-card:hover {
+    transform: translate3d(0, -4px, 0);
+}
+
+/* Spring animation */
+
+.spring-button {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.spring-button:hover:not(:disabled) {
+    transform: scale(1.035);
+}
+
+.spring-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Recipe links */
+
+.meal-card-link {
+    display: block;
+    overflow: hidden;
+    background: var(--bg-oat);
+}
+
+.card-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-title-link:hover {
+    color: var(--accent-terracotta);
+}
+
+.meal-card-meta {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    margin: 0.45rem 0 1rem;
+}
+
+/* Recipe actions */
+
+.meal-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+}
+
+.recipe-action {
+    flex: 1 1 auto;
+    min-height: 2.45rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.7rem;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                color 0.2s ease,
+                background 0.2s ease;
+}
+
+.recipe-action:hover {
+    border-color: var(--accent-terracotta);
+    color: var(--accent-terracotta);
+}
+
+.recipe-action.is-liked {
+    border-color: rgba(179, 55, 47, 0.25);
+    background: rgba(179, 55, 47, 0.07);
+    color: var(--danger);
+}
+
+/* Add to planner form */
+
+.card-planner-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding-top: 0.9rem;
+    margin-top: 0.8rem;
+    border-top: 1px solid var(--border-stone);
+}
+
+.card-planner-form label,
+.planner-time-fields label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--ink-secondary);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.card-planner-form select {
+    min-width: 0;
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.55rem;
+    background: white;
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.card-planner-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-planner-buttons .discover-btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+.text-button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.text-button:hover {
+    color: var(--accent-terracotta);
+}
+
+.planner-time-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+@media (max-width: 700px) {
+    .planner-time-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modern recipe cards */
+
+.meal-grid,
+.cards {
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+}
+
+.meal-card,
+.card {
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    box-shadow: var(--shadow-sm);
+}
+
+.meal-card:hover,
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.meal-media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+.meal-img,
+.card-img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.meal-body,
+.card-body {
+    padding: 16px;
+}
+
+.meal-title,
+.card-body h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+}
+
+.meal-card-meta {
+    color: var(--ink-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.meal-card-actions {
+    gap: 8px;
+}
+
+.recipe-action {
+    min-height: 36px;
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    background: var(--bg-surface);
+    border-color: var(--border-stone);
+    font-weight: 600;
+}
+
+.recipe-action:hover {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+}
+
+.recipe-action.is-liked {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.card-planner-form select {
+    background: var(--bg-parchment);
+    color: var(--ink-primary);
+    border-color: var(--border-stone);
+}
+
+.meal-pill {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border-color: var(--border-stone);
+}
+
+.meal-pill-dark {
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+.meal-fallback {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+}
+
+.meal-grid,
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+@media (max-width: 1100px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

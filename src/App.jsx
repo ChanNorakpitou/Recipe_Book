@@ -10,12 +10,7 @@ import { useGravityScroll } from "./hooks/useGravityScroll";
 import { RecipeProvider } from "./context/RecipeContext";
 import { ThemeProvider } from "./components/theme-provider";
 
-const NAV_ITEMS = [
-  { path: "/discover", label: "Discover" },
-  { path: "/liked", label: "Liked Recipes" },
-  { path: "/planner", label: "Weekly Planner" },
-  { path: "/shopping", label: "Shopping List" },
-];
+
 
 function getCurrentRoute() {
   return window.location.hash.replace(/^#/, "") || "/discover";
@@ -58,74 +53,7 @@ function RoutedApp() {
 
   return (
     <div className="app-shell">
-      <button
-        type="button"
-        className="burger-trigger"
-        aria-label="Open navigation menu"
-        aria-expanded={menuOpen}
-        aria-controls="main-nav-drawer"
-        onClick={() => setMenuOpen((prev) => !prev)}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        >
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-        <span>Menu</span>
-      </button>
-
-      {menuOpen && (
-        <div
-          className="burger-backdrop"
-          onClick={() => setMenuOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-
-      <aside
-        id="main-nav-drawer"
-        className={`burger-drawer ${menuOpen ? "open" : ""}`}
-        aria-label="Site navigation"
-      >
-        <div className="drawer-head">
-          <strong>Menu</strong>
-          <button
-            type="button"
-            className="drawer-close"
-            aria-label="Close navigation menu"
-            onClick={() => setMenuOpen(false)}
-          >
-            &times;
-          </button>
-        </div>
-
-        <nav className="drawer-nav">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              route === item.path ||
-              (item.path === "/discover" && route === "/");
-            return (
-              <a
-                key={item.path}
-                href={`#${item.path}`}
-                className={`drawer-link ${isActive ? "active" : ""}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-      </aside>
-
+      
       <ScrollHideHeader onToggleMenu={() => setMenuOpen((prev) => !prev)} />
       <main className="app-main" ref={mainRef} key={route}>
         {page}
