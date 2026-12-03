@@ -5,7 +5,9 @@ function App() {
     return (
         <AppProviders>
             <AppLayout />
+            <footer>Recipe Data and images provided by TheMealDB</footer>
         </AppProviders>
+        
     );
 }
 

@@ -47,7 +47,8 @@ export default function ScrollHideHeader({ route }) {
         { path: "/discover", label: "Discover" },
         { path: "/liked", label: "Liked Recipes" },
         { path: "/planner", label: "Planner" },
-        { path: "/shopping", label: "Shopping List" }
+        { path: "/shopping", label: "Shopping List" },
+        { path: "/add-recipe", label: "Add Recipe" },
     ];
 
     return (

@@ -6,6 +6,7 @@ import Liked from "../pages/Liked";
 import Planner from "../pages/Planner";
 import Shopping from "../pages/Shopping";
 import RecipeDetails from "../pages/RecipeDetails";
+import AddRecipe from "../pages/AddRecipe";
 
 import useRoute from "../hooks/useRoute";
 import { useGravityScroll } from "../hooks/useGravityScroll";
@@ -36,6 +37,9 @@ export default function AppLayout() {
 
             case "/shopping":
                 return <Shopping />;
+            
+            case "/add-recipe":
+                return <AddRecipe />;
 
             default:
                 return <Discover />;

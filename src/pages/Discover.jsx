@@ -116,21 +116,6 @@ export default function Discover() {
           }
         }
 
-        // Spicy is a tag-based filter rather than a MealDB category.
-        if (spicy && results.length > 0) {
-          const details = await Promise.all(
-            results.map((meal) =>
-              api(`lookup.php?i=${meal.idMeal}`)
-            )
-          );
-
-          results = details
-            .map((result) => result.meals?.[0])
-            .filter((meal) => {
-              const tags = (meal?.strTags || "").toLowerCase();
-              return tags.includes("spicy");
-            });
-        }
 
         if (active) {
           setMeals(results);
@@ -159,11 +144,10 @@ export default function Discover() {
     setCountry("");
     setCategory("");
     setVegetarian(false);
-    setSpicy(false);
   };
 
   const hasFilters =
-    search.trim() || country || category || vegetarian || spicy;
+    search.trim() || country || category || vegetarian
 
   return (
     <section className="discover-section">
@@ -171,10 +155,6 @@ export default function Discover() {
       {/* Discover Header */}
       <div className="discover-masthead">
         <div className="discover-masthead-copy">
-
-          <span className="discover-badge">
-            RECIPE INSPIRATION
-          </span>
 
           <h2 className="discover-title">
             Discover dishes

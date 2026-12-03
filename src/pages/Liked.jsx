@@ -6,8 +6,7 @@ export default function Liked() {
   return (
     <section className="saved-page">
       <header className="saved-page-header">
-        <span className="discover-badge">YOUR PERSONAL COLLECTION</span>
-        <h1 className="font-serif-editorial">Liked Recipes</h1>
+        <h1 className="font-serif-editorial">Saved Recipes</h1>
         <p>Keep the dishes you love close at hand.</p>
       </header>
       {likedRecipes.length ? (

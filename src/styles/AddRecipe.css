@@ -1,0 +1,152 @@
+
+/* Add recipe page - shares Discover's masthead, surfaces, borders and buttons */
+.add-recipe-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.add-recipe-header {
+  padding: 12px 0;
+}
+
+.add-recipe-header h1 {
+  margin: 10px 0 0;
+}
+
+.add-recipe-form {
+  display: grid;
+  gap: 22px;
+  max-width: 780px;
+  padding: 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.add-recipe-form-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-stone);
+}
+
+.add-recipe-form-heading h2 {
+  margin: 0 0 5px;
+  font: 700 24px "Fraunces", Georgia, serif;
+}
+
+.add-recipe-form-heading p,
+.add-recipe-field small {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.add-recipe-field {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.add-recipe-field small {
+  margin-left: 6px;
+}
+
+.add-recipe-field input:not([type="file"]),
+.add-recipe-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius-sm);
+  background: var(--bg-parchment);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 14px;
+}
+
+.add-recipe-field textarea {
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.add-recipe-field input:focus,
+.add-recipe-field textarea:focus {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 1px;
+}
+
+.add-recipe-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.image-upload-area {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed var(--border-stone);
+  border-radius: var(--radius-md);
+  background: var(--bg-parchment);
+  cursor: pointer;
+}
+
+.image-upload-area input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.image-upload-area img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.image-upload-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: var(--ink-muted);
+  font-size: 28px;
+}
+
+.image-upload-placeholder strong {
+  color: var(--accent-terracotta);
+  font-size: 14px;
+}
+
+.image-upload-placeholder small {
+  font-size: 11px;
+}
+
+.add-recipe-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.add-recipe-actions .discover-btn {
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .add-recipe-form {
+    padding: 18px;
+  }
+
+  .add-recipe-two-columns {
+    grid-template-columns: 1fr;
+  }
+}
