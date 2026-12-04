@@ -160,7 +160,15 @@ function Planner() {
 
                   {planner[day]?.[meal] ? (
                     <div className="planned-recipe">
-                      <p>{planner[day][meal].title || planner[day][meal].name}</p>
+                      <p>
+                          {planner[day][meal].id ? (
+                            <a className="planner-recipe-link" href={`#/recipe/${encodeURIComponent(planner[day][meal].id)}`}>
+                              {planner[day][meal].title || planner[day][meal].name}
+                            </a>
+                          ) : (
+                              planner[day][meal].title || planner[day][meal].name
+                          )}
+                      </p>
 
                       <div className="recipe-details">
                         {planner[day][meal].prepTime > 0 && (

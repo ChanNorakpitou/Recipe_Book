@@ -392,6 +392,20 @@
     justify-self: end;
 }
 
+/* Clickable recipe name */
+
+.planner-recipe-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.planner-recipe-link:hover {
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+}
+
 @media (max-width: 1000px) {
     .planner-form {
         grid-template-columns: 140px minmax(0, 1fr);

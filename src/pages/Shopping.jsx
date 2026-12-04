@@ -1,7 +1,9 @@
 import { useRecipes } from "../context/RecipeContext";
+import { useState } from "react";
 import usePersistentState from "../hooks/usePersistentState";
 
 function Shopping() {
+    const [showCompleted, setShowCompleted] = useState(false);
     const {
         planner,
         shoppingRecipes,
@@ -102,6 +104,8 @@ function Shopping() {
 
     const remainingCount = totalIngredients - purchasedCount;
     const visibleRecipeGroups = recipeGroups.filter(group =>
+    showCompleted ||
+    group.ingredients.length === 0 ||
     group.ingredients.some(ingredient =>
         !checkedItems.includes(ingredient.id)
     )

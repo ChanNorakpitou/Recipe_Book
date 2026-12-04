@@ -1,9 +1,11 @@
 
-/* Add recipe page - shares Discover's masthead, surfaces, borders and buttons */
+
 .add-recipe-page {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
 }
 
 .add-recipe-header {
@@ -17,12 +19,14 @@
 .add-recipe-form {
   display: grid;
   gap: 22px;
-  max-width: 780px;
+  width: 100%;
+  max-width: 100%;
   padding: 28px;
   background: var(--bg-surface);
   border: 1px solid var(--border-stone);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
 }
 
 .add-recipe-form-heading {

@@ -19,8 +19,8 @@ export default function AddRecipe() {
       setError("Please choose an image file.");
       return;
     }
-    if (file.size > 2 * 1024 * 1024) {
-      setError("Please choose an image smaller than 2 MB so it can be saved in your browser.");
+    if (file.size > 500 * 1024) {
+      setError("Please choose an image smaller than 500Kb.");
       event.target.value = "";
       return;
     }
@@ -42,10 +42,8 @@ export default function AddRecipe() {
       area: area.trim(),
       category: category.trim() || "Homemade",
       photo,
-      ingredients: ingredients.split("\
-").map((item) => item.trim()).filter(Boolean),
-      steps: steps.split("\
-").map((item) => item.trim()).filter(Boolean),
+      ingredients: ingredients.split("\n").map((item) => item.trim()).filter(Boolean),
+      steps: steps.split("\n").map((item) => item.trim()).filter(Boolean),
       isCustom: true,
     };
     addCustomRecipe(recipe);
@@ -55,9 +53,8 @@ export default function AddRecipe() {
   return (
     <section className="add-recipe-page">
       <header className="add-recipe-header">
-        <span className="discover-badge">YOUR KITCHEN, YOUR RECIPES</span>
         <h1 className="discover-title">Add your own recipe</h1>
-        <p className="discover-subtitle">Save a family favourite or a new creation to your personal collection.</p>
+        <p className="discover-subtitle">Save a family recipe or a new creation to your personal collection.</p>
       </header>
 
       <form className="add-recipe-form" onSubmit={handleSubmit}>
@@ -68,7 +65,7 @@ export default function AddRecipe() {
 
         <label className="add-recipe-field">
           <span>Recipe name *</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Grandma's chicken soup" required maxLength={90} />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Chicken soup" required maxLength={90} />
         </label>
 
         <div className="add-recipe-two-columns">
@@ -84,18 +81,18 @@ export default function AddRecipe() {
 
         <label className="add-recipe-field">
           <span>Ingredients * <small>One ingredient per line</small></span>
-          <textarea value={ingredients} onChange={(e) => setIngredients(e.target.value)} placeholder={`2 chicken thighs\n1 onion\n1 tbsp cooking oil`} rows={6} required />
+          <textarea value={ingredients} onChange={(e) => setIngredients(e.target.value)}  rows={6} required />
         </label>
 
         <label className="add-recipe-field">
           <span>Instructions * <small>One step per line</small></span>
-          <textarea value={steps} onChange={(e) => setSteps(e.target.value)} placeholder={`Prepare the ingredients.\nCook until tender.\nServe warm.`} rows={7} required />
+          <textarea value={steps} onChange={(e) => setSteps(e.target.value)}  rows={7} required />
         </label>
 
         <div className="add-recipe-field">
           <span>Recipe photo</span>
           <label className="image-upload-area">
-            {photo ? <img src={photo} alt="Recipe preview" /> : <span className="image-upload-placeholder">＋<strong>Choose a photo</strong><small>JPG, PNG or WebP · up to 2 MB</small></span>}
+            {photo ? <img src={photo} alt="Recipe preview" /> : <span className="image-upload-placeholder">＋<strong>Choose a photo</strong><small>JPG, PNG or WebP · up to 500Kb</small></span>}
             <input type="file" accept="image/*" onChange={handleImage} />
           </label>
           {photo && <button type="button" className="text-button" onClick={() => setPhoto("")}>Remove photo</button>}

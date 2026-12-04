@@ -9,13 +9,12 @@ import RecipeDetails from "../pages/RecipeDetails";
 import AddRecipe from "../pages/AddRecipe";
 
 import useRoute from "../hooks/useRoute";
-import { useGravityScroll } from "../hooks/useGravityScroll";
+
 
 export default function AppLayout() {
     const route = useRoute();
     const mainRef = useRef(null);
 
-    useGravityScroll(mainRef);
 
     function renderPage() {
         const detailMatch = route.match(/^\/recipe\/([^/]+)$/);

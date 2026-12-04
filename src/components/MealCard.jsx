@@ -10,6 +10,7 @@ export default function MealCard({ meal }) {
     toggleFavorite,
     addToShoppingList,
     shoppingRecipes,
+    removeCustomRecipe
   } = useRecipes();
 
   const [showPlanner, setShowPlanner] = useState(false);
@@ -53,8 +54,23 @@ export default function MealCard({ meal }) {
     );
   }
 
+  function handleDelete() {
+    removeCustomRecipe(recipe.id);
+  }
+
   return (
     <li className="card velocity-card">
+      {recipe.isCustom && (
+          <button
+              type="button"
+              className="delete-recipe-btn"
+              onClick={handleDelete}
+              aria-label="Delete recipe"
+              title="Delete recipe"
+          >
+              ×
+          </button>
+        )}
 
       {/* Recipe Image */}
       <a
@@ -88,7 +104,7 @@ export default function MealCard({ meal }) {
               .join(" · ") || "Recipe inspiration"}
           </p>
         </div>
-
+        
         {/* Recipe Actions */}
         <div className="meal-card-actions">
 
@@ -98,9 +114,7 @@ export default function MealCard({ meal }) {
             onClick={() => toggleFavorite(recipe)}
             aria-pressed={isLiked}
           >
-            <span aria-hidden="true">
-              {isLiked ? "♥" : "♡"}
-            </span>
+            
             {isLiked ? "Liked" : "Like"}
           </button>
 

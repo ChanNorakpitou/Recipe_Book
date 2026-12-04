@@ -27,10 +27,11 @@ export default function Discover() {
         ]);
 
         setAreas(
+          [...new Set(
           (areaData.meals || [])
             .map((item) => item.strArea)
             .filter(Boolean)
-            .sort()
+          )].sort()
         );
 
         setCategories(

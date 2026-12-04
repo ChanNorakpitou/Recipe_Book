@@ -1,32 +1,86 @@
-/* Liked Recipes page */
+/* Saved Recipes page */
 
 .saved-page {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 2rem;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+    box-sizing: border-box;
 }
 
-.saved-page-header {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-stone);
-    border-radius: 1.5rem;
-    padding: 2rem;
-}
+/* Page header */
 
 .saved-page-header h1 {
-    margin: 0.2rem 0 0.6rem;
+    margin: 0 0 0.6rem;
     font-size: clamp(1.8rem, 3vw, 2.5rem);
 }
 
 .saved-page-header p {
     color: var(--ink-secondary);
     line-height: 1.7;
+    margin: 0;
+}
+
+/* Recipe sections */
+
+.liked-section,
+.custom-recipes-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.liked-section > h2,
+.custom-recipes-section > h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    color: var(--ink-primary);
+    margin: 0;
+}
+
+.custom-recipes-section {
+    padding-top: 28px;
+    border-top: 1px solid var(--border-stone);
+}
+
+/* Empty states */
+
+.saved-page .saved-empty {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: center;
+    padding: 40px 16px;
+}
+
+.saved-empty h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.saved-empty p {
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+}
+
+.saved-empty .discover-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
 }
 
 /* Mobile layout */
 
 @media (max-width: 700px) {
-    .saved-page-header {
-        padding: 1.35rem;
+    .saved-page {
+        padding: 16px;
+    }
+
+    .saved-page .saved-empty {
+        padding: 24px 12px;
     }
 }

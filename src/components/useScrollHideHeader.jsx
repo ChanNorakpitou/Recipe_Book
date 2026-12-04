@@ -45,7 +45,7 @@ export default function ScrollHideHeader({ route }) {
 
     const links = [
         { path: "/discover", label: "Discover" },
-        { path: "/liked", label: "Liked Recipes" },
+        { path: "/liked", label: "Saved Recipes" },
         { path: "/planner", label: "Planner" },
         { path: "/shopping", label: "Shopping List" },
         { path: "/add-recipe", label: "Add Recipe" },
