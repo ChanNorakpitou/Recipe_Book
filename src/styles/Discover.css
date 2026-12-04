@@ -1,0 +1,339 @@
+/* Discover page */
+
+.discover-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.discover-masthead {
+    background: var(--bg-surface);
+    border-radius: 1.5rem;
+    padding: 2rem 2.25rem;
+    border: 1px solid var(--border-stone);
+    box-shadow: 0 4px 20px -4px rgba(35, 31, 29, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.discover-masthead-copy {
+    max-width: 42rem;
+}
+
+.discover-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.15;
+    margin: 0;
+}
+
+.discover-subtitle {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    margin: 0.65rem 0 0;
+    line-height: 1.6;
+}
+
+.discover-link {
+    font-weight: 600;
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 93, 57, 0.4);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.discover-link:hover {
+    text-decoration-color: var(--accent-terracotta);
+}
+
+/* Search bar */
+
+.recipe-search-panel {
+    margin: 1.8rem 0 2.2rem;
+    padding: 1.15rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 1.15rem;
+    background: var(--bg-surface);
+    box-shadow: 0 8px 28px rgba(35, 31, 29, 0.045);
+}
+
+.recipe-search-box {
+    min-height: 3.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 0.95rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.8rem;
+    background: var(--bg-parchment);
+    color: var(--ink-secondary);
+}
+
+.recipe-search-box:focus-within {
+    border-color: var(--accent-terracotta);
+    box-shadow: 0 0 0 3px rgba(217, 93, 57, 0.12);
+}
+
+.recipe-search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.recipe-search-box input::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.8;
+}
+
+.search-icon {
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.search-clear {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 1.45rem;
+    cursor: pointer;
+}
+
+/* Filters */
+
+.recipe-filter-row {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.recipe-filter {
+    display: grid;
+    gap: 0.38rem;
+    min-width: 10rem;
+    flex: 1 1 11rem;
+}
+
+.recipe-filter > span {
+    color: var(--ink-secondary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+}
+
+.recipe-filter select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.7rem;
+    background: var(--bg-parchment);
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.recipe-filter select:focus {
+    outline: 2px solid var(--accent-terracotta);
+    outline-offset: 2px;
+}
+
+.vegetarian-filter {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.7rem;
+    color: var(--ink-primary);
+    font-size: 0.88rem;
+}
+
+.vegetarian-filter input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--accent-sage);
+    cursor: pointer;
+}
+
+.clear-filters {
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+    border: none;
+    background: transparent;
+    color: var(--accent-terracotta);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.clear-filters:hover {
+    text-decoration: underline;
+}
+
+.filter-hint {
+    margin: 0.8rem 0 0;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+}
+
+/* Search results */
+
+.discover-results-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1rem;
+}
+
+.discover-results-heading h3 {
+    margin: 0;
+    color: var(--ink-primary);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.discover-results-heading > span {
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+}
+
+.empty-recipes {
+    padding: 3rem 1rem;
+    border: 1px dashed var(--border-stone);
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.empty-recipes > span {
+    font-size: 2rem;
+}
+
+.empty-recipes h3 {
+    margin: 0.7rem 0 0.35rem;
+    font-family: "Fraunces", Georgia, serif;
+}
+
+.empty-recipes p {
+    margin: 0 0 1rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .recipe-search-panel {
+        padding: 0.85rem;
+        margin-top: 1.2rem;
+    }
+
+    .recipe-filter-row {
+        align-items: stretch;
+    }
+
+    .recipe-filter {
+        flex-basis: 100%;
+    }
+
+    .vegetarian-filter {
+        flex: 1;
+    }
+}
+
+
+.discover-section {
+    gap: 24px;
+}
+
+.discover-masthead {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 12px 0;
+}
+
+.discover-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.discover-subtitle {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+}
+
+.recipe-search-panel {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.recipe-search-box {
+    min-height: 48px;
+    background: var(--bg-parchment);
+    border-radius: 10px;
+}
+
+.recipe-search-box:focus-within {
+    border-color: var(--accent-terracotta);
+    box-shadow: none;
+}
+
+.recipe-filter select {
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+}
+
+.vegetarian-filter {
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+}
+
+.discover-results-heading {
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.discover-results-heading h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.discover-results-heading > span {
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.empty-recipes {
+    background: var(--bg-surface);
+    border-color: var(--border-stone);
+    border-radius: var(--radius-lg);
+}

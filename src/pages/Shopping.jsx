@@ -1,229 +1,360 @@
-
 import { useRecipes } from "../context/RecipeContext";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import usePersistentState from "../hooks/usePersistentState";
 
-
 function Shopping() {
-  const {
-  planner,
-  shoppingRecipes,
-  removeShoppingRecipe
-} = useRecipes();
+    const [showCompleted, setShowCompleted] = useState(false);
+    const {
+        planner,
+        shoppingRecipes,
+        removeShoppingRecipe
+    } = useRecipes();
 
-  const [checkedItems, setCheckedItems] = usePersistentState(
-    "checkedMealIngredients",
-    []
-  );
-
-
-  const recipeGroups = [];
-
-  Object.entries(planner).forEach(([day, meals]) => {
-    Object.entries(meals).forEach(([mealType, recipe]) => {
-      if (recipe && recipe.ingredients) {
-        const groupId = `${day}-${mealType}-${recipe.id || recipe.title || recipe.name}`;
-
-        recipeGroups.push({
-          id: groupId,
-          name: recipe.title || recipe.name,
-          day,
-          mealType,
-          ingredients: recipe.ingredients.map((ingredient, index) => ({
-            id: `${groupId}-${index}-${ingredient.toLowerCase()}`,
-            name: ingredient
-          }))
-        });
-      }
-    });
-  });
-
-  shoppingRecipes.forEach((recipe) => {
-    if (recipe && recipe.ingredients) {
-      const groupId = `shopping-${recipe.id}`;
-
-      recipeGroups.push({
-        id: groupId,
-        name: recipe.title || recipe.name,
-        day: "Saved recipe",
-        mealType: "Shopping list",
-        ingredients: recipe.ingredients.map((ingredient, index) => ({
-          id: `${groupId}-${index}-${ingredient.toLowerCase()}`,
-          name: ingredient
-        }))
-      });
-    }
-  });
-
-
-  function toggleItem(itemId) {
-    if (checkedItems.includes(itemId)) {
-      setCheckedItems(checkedItems.filter((id) => id !== itemId));
-    } else {
-      setCheckedItems([...checkedItems, itemId]);
-    }
-  }
-
-  function toggleRecipe(group) {
-    const allChecked = group.ingredients.every((ingredient) =>
-      checkedItems.includes(ingredient.id)
+    const [checkedItems, setCheckedItems] = usePersistentState(
+        "checkedMealIngredients",
+        []
     );
 
-    if (allChecked) {
-      setCheckedItems(
-        checkedItems.filter(
-          (id) => !group.ingredients.some((ingredient) => ingredient.id === id)
-        )
-      );
-    } else {
-      const newItems = group.ingredients.map((ingredient) => ingredient.id);
+    const recipeGroups = [];
 
-      setCheckedItems([
-        ...new Set([...checkedItems, ...newItems])
-      ]);
+    // Get recipes from the Weekly Planner
+    Object.entries(planner).forEach(([day, meals]) => {
+        Object.entries(meals).forEach(([mealType, recipe]) => {
+            if (recipe && recipe.ingredients) {
+                const groupId = `${day}-${mealType}-${recipe.id || recipe.title || recipe.name}`;
+
+                recipeGroups.push({
+                    id: groupId,
+                    name: recipe.title || recipe.name,
+                    day,
+                    mealType,
+                    ingredients: recipe.ingredients.map((ingredient, index) => ({
+                        id: `${groupId}-${index}-${ingredient.toLowerCase()}`,
+                        name: ingredient
+                    }))
+                });
+            }
+        });
+    });
+
+    // Get recipes added directly to the Shopping List
+    shoppingRecipes.forEach((recipe) => {
+        if (recipe && recipe.ingredients) {
+            const groupId = `shopping-${recipe.id}`;
+
+            recipeGroups.push({
+                id: groupId,
+                name: recipe.title || recipe.name,
+                day: "Saved recipe",
+                mealType: "Shopping list",
+                ingredients: recipe.ingredients.map((ingredient, index) => ({
+                    id: `${groupId}-${index}-${ingredient.toLowerCase()}`,
+                    name: ingredient
+                }))
+            });
+        }
+    });
+
+    // Toggle an individual ingredient
+    function toggleItem(itemId) {
+        setCheckedItems(current =>
+            current.includes(itemId)
+                ? current.filter(id => id !== itemId)
+                : [...current, itemId]
+        );
     }
-  }
 
-  const totalIngredients = recipeGroups.reduce(
-    (total, group) => total + group.ingredients.length,
-    0
-  );
+    // Toggle all ingredients belonging to a recipe
+    function toggleRecipe(group) {
+        const ids = group.ingredients.map(ingredient => ingredient.id);
 
-  const purchasedCount = recipeGroups.reduce(
-    (total, group) =>
-      total +
-      group.ingredients.filter((ingredient) =>
-        checkedItems.includes(ingredient.id)
-      ).length,
-    0
-  );
+        setCheckedItems(current => {
+            const allChecked = ids.every(id => current.includes(id));
 
-  return (
-    <div className="shopping-page">
-      <div className="shopping-header">
-        <h1>Shopping List</h1>
-        <p>Keep track of the ingredients you need for your meals.</p>
-      </div>
+            return allChecked
+                ? current.filter(id => !ids.includes(id))
+                : [...new Set([...current, ...ids])];
+        });
+    }
 
-      <div className="shopping-summary">
-        <div>
-          <h2>{totalIngredients}</h2>
-          <p>Total Ingredients</p>
-        </div>
+    // Remove a saved shopping recipe
+    function removeGroup(group) {
+        setCheckedItems(current =>
+            current.filter(id =>
+                !group.ingredients.some(ingredient => ingredient.id === id)
+            )
+        );
 
-        <div>
-          <h2>{purchasedCount}</h2>
-          <p>Purchased</p>
-        </div>
+        removeShoppingRecipe(group.id.replace("shopping-", ""));
+    }
 
-        <div>
-          <h2>{totalIngredients - purchasedCount}</h2>
-          <p>Remaining</p>
-        </div>
-      </div>
+    // Shopping statistics
+    const totalIngredients = recipeGroups.reduce(
+        (total, group) => total + group.ingredients.length,
+        0
+    );
 
-      <div className="shopping-list">
-        <div className="shopping-list-header">
-          <h2>My Shopping List</h2>
-          <span>{purchasedCount} / {totalIngredients} completed</span>
-        </div>
+    const purchasedCount = recipeGroups.reduce(
+        (total, group) =>
+            total + group.ingredients.filter(
+                ingredient => checkedItems.includes(ingredient.id)
+            ).length,
+        0
+    );
 
-        {recipeGroups.length > 0 ? (
-          <div className="recipe-shopping-groups">
-            {recipeGroups.map((group) => {
-              const completedCount = group.ingredients.filter(
-                (ingredient) => checkedItems.includes(ingredient.id)
-              ).length;
+    const remainingCount = totalIngredients - purchasedCount;
+    const visibleRecipeGroups = recipeGroups.filter(group =>
+    showCompleted ||
+    group.ingredients.length === 0 ||
+    group.ingredients.some(ingredient =>
+        !checkedItems.includes(ingredient.id)
+    )
+);
 
-              const isCompleted =
-                group.ingredients.length > 0 &&
-                completedCount === group.ingredients.length;
+    const progress = totalIngredients > 0
+        ? Math.round((purchasedCount / totalIngredients) * 100)
+        : 0;
 
-              return (
-                <div className="recipe-shopping-card" key={group.id}>
-                  <div className="recipe-shopping-header">
-                    <label className="recipe-title">
-                      <input
-                        type="checkbox"
-                        checked={isCompleted}
-                        onChange={() => toggleRecipe(group)}
-                        disabled={group.ingredients.length === 0}
-                      />
+    return (
+        <section className="shopping-page">
 
-                      <span className={isCompleted ? "item-purchased" : ""}>
-                        {group.name}
-                      </span>
-                    </label>
+            {/* Page heading */}
+            <header className="shopping-header">
+                <span className="shopping-eyebrow">
+                    Your kitchen
+                </span>
 
-                    <div className="recipe-header-actions">
-                      <span className={isCompleted ? "recipe-completed" : "recipe-progress"}>
-                        {completedCount}/{group.ingredients.length}
-                        {isCompleted ? " Completed" : " Purchased"}
-                      </span>
+                <h1>Shopping List</h1>
 
-                      {group.day === "Saved recipe" && (
-                        <button
-                          type="button"
-                          className="remove-recipe-btn"
-                          onClick={() => {
-                            setCheckedItems((current) =>
-                              current.filter(
-                                (id) => !group.ingredients.some((ingredient) => ingredient.id === id)
-                              )
-                            );
+                <p>
+                    Everything you need for your upcoming meals.
+                </p>
+            </header>
 
-                            removeShoppingRecipe(group.id.replace("shopping-", ""));
-                          }}
-                          title="Remove recipe"
-                        >
-                          ×
-                        </button>
-                      )}
-                    </div>
-                  </div>
+            {/* Shopping statistics */}
+            <div className="shopping-summary">
 
-                  <p className="recipe-meal-info">
-                    {group.day} · {group.mealType}
-                  </p>
-
-                  <div className="recipe-ingredients">
-                    {group.ingredients.map((ingredient) => {
-                      const isChecked = checkedItems.includes(ingredient.id);
-
-                      return (
-                        <label
-                          className="shopping-item"
-                          key={ingredient.id}
-                        >
-                          <span>
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => toggleItem(ingredient.id)}
-                            />
-
-                            <span className={isChecked ? "item-purchased" : ""}>
-                              {ingredient.name}
-                            </span>
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
+                <div className="shopping-stat">
+                    <span className="shopping-stat-label">
+                        Total ingredients
+                    </span>
+                    <strong>{totalIngredients}</strong>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="empty-shopping">
-            <h3>Your shopping list is empty</h3>
-            <p>
-              Add recipes through Discover or your Weekly Planner to see their ingredients here.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+
+                <div className="shopping-stat">
+                    <span className="shopping-stat-label">
+                        Purchased
+                    </span>
+                    <strong>{purchasedCount}</strong>
+                </div>
+
+                <div className="shopping-stat">
+                    <span className="shopping-stat-label">
+                        Remaining
+                    </span>
+                    <strong>{remainingCount}</strong>
+                </div>
+
+            </div>
+
+            {/* Shopping progress */}
+            <section className="shopping-progress-panel">
+
+                <div className="shopping-progress-heading">
+                    <h2>Shopping progress</h2>
+                    <strong>{progress}%</strong>
+                </div>
+
+                <div
+                    className="shopping-progress-track"
+                    role="progressbar"
+                    aria-label="Shopping progress"
+                    aria-valuenow={progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                >
+                    <div
+                        className="shopping-progress-fill"
+                        style={{ width: `${progress}%` }}
+                    />
+                </div>
+
+                <p>
+                    {purchasedCount} of {totalIngredients} ingredients purchased
+                </p>
+
+            </section>
+
+            {/* Recipe groups */}
+            <section className="shopping-list">
+
+                <div className="shopping-list-header">
+                    <h2>My shopping list</h2>
+                    <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setShowCompleted(current => !current)}
+                    >
+                        {showCompleted ? "Hide completed" : "Show completed"}
+                    </button>
+                    <span>
+                        {visibleRecipeGroups.length}{" "}
+                        {visibleRecipeGroups.length === 1 ? "recipe" : "recipes"}
+                    </span>
+                </div>
+
+                {visibleRecipeGroups.length > 0 ? (
+
+                    <div className="recipe-shopping-groups">
+
+                        {visibleRecipeGroups.map(group => {
+
+                            const completedCount = group.ingredients.filter(
+                                ingredient => checkedItems.includes(ingredient.id)
+                            ).length;
+
+                            const isCompleted =
+                                group.ingredients.length > 0 &&
+                                completedCount === group.ingredients.length;
+
+                            return (
+                                <article
+                                    className={`recipe-shopping-card ${
+                                        isCompleted ? "recipe-group-completed" : ""
+                                    }`}
+                                    key={group.id}
+                                >
+
+                                    <div className="recipe-shopping-header">
+
+                                        <div className="recipe-shopping-info">
+
+                                            <label className="recipe-title">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={isCompleted}
+                                                    disabled={group.ingredients.length === 0}
+                                                    onChange={() => toggleRecipe(group)}
+                                                />
+
+                                                <span>{group.name}</span>
+                                            </label>
+
+                                            <p className="recipe-meal-info">
+                                                {group.day} · {group.mealType}
+                                            </p>
+
+                                        </div>
+
+                                        <div className="recipe-header-actions">
+
+                                            <span className={
+                                                isCompleted
+                                                    ? "recipe-completed"
+                                                    : "recipe-progress"
+                                            }>
+                                                {completedCount}/{group.ingredients.length}
+                                                {isCompleted ? " Completed" : " Purchased"}
+                                            </span>
+
+                                            {group.day === "Saved recipe" && (
+                                                <button
+                                                    type="button"
+                                                    className="remove-recipe-btn"
+                                                    onClick={() => removeGroup(group)}
+                                                    aria-label={`Remove ${group.name}`}
+                                                    title="Remove recipe"
+                                                >
+                                                    ×
+                                                </button>
+                                            )}
+
+                                        </div>
+
+                                    </div>
+
+                                    <div className="recipe-ingredients">
+
+                                        {group.ingredients.map(ingredient => {
+
+                                            const isChecked = checkedItems.includes(
+                                                ingredient.id
+                                            );
+
+                                            return (
+                                                <label
+                                                    className={`shopping-item ${
+                                                        isChecked ? "shopping-item-checked" : ""
+                                                    }`}
+                                                    key={ingredient.id}
+                                                >
+
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={isChecked}
+                                                        onChange={() =>
+                                                            toggleItem(ingredient.id)
+                                                        }
+                                                    />
+
+                                                    <span className={
+                                                        isChecked ? "item-purchased" : ""
+                                                    }>
+                                                        {ingredient.name}
+                                                    </span>
+
+                                                </label>
+                                            );
+                                        })}
+
+                                    </div>
+
+                                </article>
+                            );
+                        })}
+
+                    </div>
+
+                ) : (
+
+                    <div className="empty-shopping">
+
+                        <div className="empty-shopping-icon">
+                            <svg
+                                width="32"
+                                height="32"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M3 9h18l-2 12H5L3 9Z" />
+                                <path d="m7 9 5-7 5 7M9 13v4M15 13v4" />
+                            </svg>
+                        </div>
+
+                        <h3>{totalIngredients > 0 ? "Shopping Complete!" : "Your shopping list is empty"}</h3>
+
+                        <p>
+                           {totalIngredients > 0 ? "You've purchased all your ingrediants" : "Add recipes from the discover page or the weekly planner."}
+                        </p>
+
+                        <Link to="/discover" className="shopping-browse-btn">
+                            Browse recipes
+                        </Link>
+
+                    </div>
+
+                )}
+
+            </section>
+
+        </section>
+    );
 }
 
 export default Shopping;

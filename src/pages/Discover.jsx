@@ -13,7 +13,6 @@ export default function Discover() {
   const [country, setCountry] = useState("");
   const [category, setCategory] = useState("");
   const [vegetarian, setVegetarian] = useState(false);
-  const [spicy, setSpicy] = useState(false);
 
   const [status, setStatus] = useState("loading");
 
@@ -27,10 +26,11 @@ export default function Discover() {
         ]);
 
         setAreas(
+          [...new Set(
           (areaData.meals || [])
             .map((item) => item.strArea)
             .filter(Boolean)
-            .sort()
+          )].sort()
         );
 
         setCategories(
@@ -116,21 +116,6 @@ export default function Discover() {
           }
         }
 
-        // Spicy is a tag-based filter rather than a MealDB category.
-        if (spicy && results.length > 0) {
-          const details = await Promise.all(
-            results.map((meal) =>
-              api(`lookup.php?i=${meal.idMeal}`)
-            )
-          );
-
-          results = details
-            .map((result) => result.meals?.[0])
-            .filter((meal) => {
-              const tags = (meal?.strTags || "").toLowerCase();
-              return tags.includes("spicy");
-            });
-        }
 
         if (active) {
           setMeals(results);
@@ -152,18 +137,17 @@ export default function Discover() {
       active = false;
       clearTimeout(timeout);
     };
-  }, [search, country, category, vegetarian, spicy]);
+  }, [search, country, category, vegetarian]);
 
   const clearFilters = () => {
     setSearch("");
     setCountry("");
     setCategory("");
     setVegetarian(false);
-    setSpicy(false);
   };
 
   const hasFilters =
-    search.trim() || country || category || vegetarian || spicy;
+    search.trim() || country || category || vegetarian
 
   return (
     <section className="discover-section">
@@ -172,25 +156,10 @@ export default function Discover() {
       <div className="discover-masthead">
         <div className="discover-masthead-copy">
 
-          <span className="discover-badge">
-            RECIPE INSPIRATION
-          </span>
-
           <h2 className="discover-title">
             Discover dishes
           </h2>
 
-          <p className="discover-subtitle">
-            Find something delicious from{" "}
-            <a
-              className="discover-link"
-              href="https://www.themealdb.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              TheMealDB
-            </a>.
-          </p>
 
         </div>
       </div>
@@ -275,21 +244,7 @@ export default function Discover() {
 
           </label>
 
-          {/* Spicy Filter */}
-          <label className="vegetarian-filter">
-
-            <input
-              type="checkbox"
-              checked={spicy}
-              onChange={(event) =>
-                setSpicy(event.target.checked)
-              }
-            />
-
-            Spicy
-
-          </label>
-
+          
           {/* Vegetarian Filter */}
           <label className="vegetarian-filter">
 

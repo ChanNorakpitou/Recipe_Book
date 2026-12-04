@@ -1,0 +1,360 @@
+/* Recipe grid */
+
+.meal-grid,
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Recipe cards */
+
+.meal-card,
+.card {
+    position: relative;
+    background: var(--bg-surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-stone);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.meal-card:hover,
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Recipe images */
+
+.meal-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-oat);
+}
+
+.meal-img,
+.card-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meal-card:hover .meal-img,
+.card:hover .card-img {
+    transform: scale(1.05);
+}
+
+.meal-fallback {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.meal-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(35, 31, 29, 0.5),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+/* Recipe badges */
+
+.meal-pills {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.meal-pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-stone);
+}
+
+.meal-pill-dark {
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--accent-solid);
+    color: var(--on-accent);
+}
+
+/* Recipe information */
+
+.meal-body,
+.card-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.meal-title,
+.card-body h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+    color: var(--ink-primary);
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.meal-card:hover .meal-title,
+.card:hover .card-body h3 {
+    color: var(--accent-terracotta);
+}
+
+.meal-card-meta {
+    color: var(--ink-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0.45rem 0 1rem;
+}
+
+/* Gravity scrolling animation */
+
+.velocity-card {
+    transform: translate3d(
+        0,
+        calc(var(--scroll-vel, 0px) * -0.45),
+        0
+    );
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.velocity-card:hover {
+    transform: translate3d(0, -4px, 0);
+}
+
+/* Spring animation */
+
+.spring-button {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.spring-button:hover:not(:disabled) {
+    transform: scale(1.035);
+}
+
+.spring-button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Recipe links */
+
+.meal-card-link {
+    display: block;
+    overflow: hidden;
+    background: var(--bg-oat);
+}
+
+.card-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-title-link:hover {
+    color: var(--accent-terracotta);
+}
+
+/* Recipe actions */
+
+.meal-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.75rem;
+}
+
+.recipe-action {
+    flex: 1 1 auto;
+    min-height: 36px;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-stone);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                color 0.2s ease,
+                background 0.2s ease;
+}
+
+.recipe-action:hover {
+    background: var(--bg-oat);
+    border-color: var(--accent-terracotta);
+    color: var(--accent-terracotta);
+}
+
+.recipe-action.is-liked {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Add to planner form */
+
+.card-planner-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding-top: 0.9rem;
+    margin-top: 0.8rem;
+    border-top: 1px solid var(--border-stone);
+}
+
+.card-planner-form label,
+.planner-time-fields label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--ink-secondary);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.card-planner-form select {
+    min-width: 0;
+    width: 100%;
+    padding: 0.55rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 0.55rem;
+    background: var(--bg-parchment);
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.card-planner-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-planner-buttons .discover-btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+.text-button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.text-button:hover {
+    color: var(--accent-terracotta);
+}
+
+.planner-time-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+/* Delete custom recipe button */
+
+.card .delete-recipe-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card .delete-recipe-btn:hover {
+    background: var(--danger);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .planner-time-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .meal-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card-planner-form {
+        grid-template-columns: 1fr;
+    }
+}

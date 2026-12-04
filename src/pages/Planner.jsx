@@ -2,6 +2,8 @@
 import { useState } from "react";
 import usePersistentState from "../hooks/usePersistentState";
 import { useRecipes } from "../context/RecipeContext";
+import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 function Planner() {
   const { planner, days, mealTypes, addMeal, removeMeal } = useRecipes();
@@ -15,7 +17,6 @@ function Planner() {
   const [ingredients, setIngredients] = useState("");
   const [prepTime, setPrepTime] = useState("");
   const [cookTime, setCookTime] = useState("");
-  const [notification, setNotification] = useState("");
 
   function handleAddMeal(event) {
     event.preventDefault();
@@ -35,14 +36,7 @@ function Planner() {
     };
 
     addMeal(selectedDay, selectedMeal, recipe);
-
-    setNotification(
-      `${recipe.name} added to ${selectedDay} ${selectedMeal}!`
-    );
-
-    setTimeout(() => {
-      setNotification("");
-    }, 3000);
+    toast.success(`${recipe.name} added to ${selectedDay} ${selectedMeal}!`); 
 
     setRecipeName("");
     setIngredients("");
@@ -66,16 +60,11 @@ function Planner() {
     }
 
     removeMeal(day, meal);
+    toast.success("Meal removed from planner!");
   }
 
   return (
     <div className="planner-page">
-      {notification && (
-        <div className="planner-notification">
-          ✓ {notification}
-        </div>
-      )}
-
       <div className="planner-header">
         <h1>Weekly Meal Planner</h1>
         <p>Plan your meals and organize your week.</p>
@@ -160,7 +149,15 @@ function Planner() {
 
                   {planner[day]?.[meal] ? (
                     <div className="planned-recipe">
-                      <p>{planner[day][meal].title || planner[day][meal].name}</p>
+                      <p>
+                          {/^\d+$/.test(String(planner[day][meal].id)) ? (
+                            <Link className="planner-recipe-link" to={`/recipe/${encodeURIComponent(planner[day][meal].id)}`}>
+                              {planner[day][meal].title || planner[day][meal].name}
+                            </Link>
+                          ) : (
+                              planner[day][meal].title || planner[day][meal].name
+                          )}
+                      </p>
 
                       <div className="recipe-details">
                         {planner[day][meal].prepTime > 0 && (

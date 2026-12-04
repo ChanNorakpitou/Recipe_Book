@@ -1,0 +1,452 @@
+/*Shopping page*/
+
+.shopping-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: var(--ink-primary);
+    font-family: inherit;
+}
+
+/*Header*/
+
+.shopping-header {
+    padding: 8px 0;
+}
+
+.shopping-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent-terracotta);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.shopping-header h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    color: var(--ink-primary);
+    margin: 0 0 12px;
+}
+
+.shopping-header p {
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/*Stats*/
+
+.shopping-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.shopping-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.shopping-stat-label {
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.shopping-stat strong {
+    color: var(--ink-primary);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.shopping-stat:nth-child(2) strong {
+    color: var(--accent-terracotta);
+}
+
+/* ========================================
+   SHOPPING PROGRESS
+======================================== */
+
+.shopping-progress-panel {
+    padding: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.shopping-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.shopping-progress-heading h2 {
+    margin: 0;
+    color: var(--ink-primary);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.shopping-progress-heading strong {
+    color: var(--accent-terracotta);
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.shopping-progress-track {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: var(--bg-oat);
+    border-radius: 999px;
+}
+
+.shopping-progress-fill {
+    height: 100%;
+    background: var(--accent-solid);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.shopping-progress-panel p {
+    color: var(--ink-muted);
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+/*List*/
+
+.shopping-list {
+    background: transparent;
+    min-width: 0;
+}
+
+.shopping-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.shopping-list-header h2 {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--ink-primary);
+    font-size: 27px;
+    letter-spacing: -0.6px;
+    margin: 0;
+}
+
+.shopping-list-header > span {
+    color: var(--ink-muted);
+    font-size: 13px;
+}
+
+.recipe-shopping-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Recipe Cards */
+
+.recipe-shopping-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-stone);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease;
+}
+
+.recipe-group-completed {
+    border-color: var(--accent-terracotta);
+}
+
+.recipe-shopping-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-stone);
+}
+
+.recipe-shopping-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recipe-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink-primary);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.recipe-title > span {
+    overflow-wrap: anywhere;
+}
+
+.recipe-meal-info {
+    color: var(--ink-muted);
+    font-size: 12px;
+    text-transform: capitalize;
+    margin: 6px 0 0 30px;
+    line-height: 1.6;
+}
+
+.recipe-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recipe-progress,
+.recipe-completed {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recipe-progress {
+    background: var(--bg-parchment);
+    color: var(--ink-secondary);
+}
+
+.recipe-completed {
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+}
+
+/*Remove Button*/
+
+.remove-recipe-btn {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-stone);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.remove-recipe-btn:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/*Checklist*/
+
+.recipe-ingredients {
+    padding: 4px 20px;
+}
+
+.shopping-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-stone);
+    color: var(--ink-primary);
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.shopping-item:last-child {
+    border-bottom: none;
+}
+
+.shopping-item:hover {
+    color: var(--accent-terracotta);
+}
+
+.shopping-item > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.shopping-page input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent-solid);
+    cursor: pointer;
+}
+
+.shopping-page input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+}
+
+.item-purchased {
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+.shopping-item-checked {
+    color: var(--ink-muted);
+}
+
+/*Empty*/
+
+.empty-shopping {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 24px;
+    text-align: center;
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-stone);
+    border-radius: var(--radius-lg);
+}
+
+.empty-shopping-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    background: var(--bg-oat);
+    color: var(--accent-terracotta);
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.empty-shopping h3 {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--ink-primary);
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.empty-shopping p {
+    max-width: 360px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+.shopping-browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-solid);
+    color: var(--on-accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.shopping-browse-btn:hover {
+    background: var(--accent-solid-hover);
+    color: var(--on-accent);
+}
+
+/*Responsive Layout */
+
+@media (max-width: 1000px) {
+    .recipe-shopping-groups {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .shopping-page {
+        gap: 20px;
+    }
+
+    .shopping-summary {
+        gap: 8px;
+    }
+
+    .shopping-stat {
+        padding: 14px 10px;
+        gap: 8px;
+    }
+
+    .shopping-stat strong {
+        font-size: 26px;
+    }
+
+    .shopping-stat-label {
+        font-size: 11px;
+    }
+
+    .shopping-progress-panel {
+        padding: 18px;
+    }
+
+    .shopping-list-header h2 {
+        font-size: 23px;
+    }
+
+    .recipe-shopping-header {
+        padding: 16px;
+    }
+
+    .recipe-ingredients {
+        padding: 0 16px;
+    }
+
+    .shopping-item {
+        font-size: 13px;
+    }
+
+    .empty-shopping {
+        padding: 40px 20px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .shopping-progress-fill {
+        transition: none;
+    }
+}
