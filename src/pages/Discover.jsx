@@ -13,7 +13,6 @@ export default function Discover() {
   const [country, setCountry] = useState("");
   const [category, setCategory] = useState("");
   const [vegetarian, setVegetarian] = useState(false);
-  const [spicy, setSpicy] = useState(false);
 
   const [status, setStatus] = useState("loading");
 
@@ -138,7 +137,7 @@ export default function Discover() {
       active = false;
       clearTimeout(timeout);
     };
-  }, [search, country, category, vegetarian, spicy]);
+  }, [search, country, category, vegetarian]);
 
   const clearFilters = () => {
     setSearch("");
@@ -245,21 +244,7 @@ export default function Discover() {
 
           </label>
 
-          {/* Spicy Filter */}
-          <label className="vegetarian-filter">
-
-            <input
-              type="checkbox"
-              checked={spicy}
-              onChange={(event) =>
-                setSpicy(event.target.checked)
-              }
-            />
-
-            Spicy
-
-          </label>
-
+          
           {/* Vegetarian Filter */}
           <label className="vegetarian-filter">
 

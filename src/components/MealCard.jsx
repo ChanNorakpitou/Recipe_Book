@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { normalizeRecipe, useRecipes } from "../context/RecipeContext";
+import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function MealCard({ meal }) {
   const {
@@ -32,8 +34,8 @@ export default function MealCard({ meal }) {
 
     addMeal(selectedDay, selectedMeal, recipe);
 
-    window.alert(
-      `"${recipe.title}" has been added to your Weekly Planner!\n\nDay: ${selectedDay}\nMeal: ${selectedMeal}`
+    toast.success(
+    `${recipe.title} added to ${selectedDay} ${selectedMeal}!`
     );
 
     setShowPlanner(false);
@@ -41,21 +43,22 @@ export default function MealCard({ meal }) {
 
   function handleShopping() {
     if (isInShoppingList) {
-      window.alert(
-        `"${recipe.title}" is already in your Shopping List!`
+      toast.error(
+        `${recipe.title} is already in your Shopping List!`
       );
       return;
     }
 
     addToShoppingList(recipe);
 
-    window.alert(
-      `"${recipe.title}" has been added to your Shopping List!\n\nYou can now find its ingredients in the Shopping List page.`
+    toast.success(
+      `${recipe.title} has been added to your shopping list!`
     );
   }
 
   function handleDelete() {
     removeCustomRecipe(recipe.id);
+    toast.success("Recipe has been removed!")
   }
 
   return (
@@ -72,10 +75,10 @@ export default function MealCard({ meal }) {
           </button>
         )}
 
-      {/* Recipe Image */}
-      <a
+      
+      <Link
         className="meal-card-link"
-        href={`#/recipe/${encodeURIComponent(recipe.id)}`}
+        to={`/recipe/${encodeURIComponent(recipe.id)}`}
         aria-label={`View ${recipe.title} details`}
       >
         <img
@@ -84,18 +87,18 @@ export default function MealCard({ meal }) {
           alt={recipe.title}
           loading="lazy"
         />
-      </a>
+      </Link>
 
       <div className="card-body">
 
         <div>
           <h3>
-            <a
+            <Link
               className="card-title-link"
-              href={`#/recipe/${encodeURIComponent(recipe.id)}`}
+              to={`/recipe/${encodeURIComponent(recipe.id)}`}
             >
               {recipe.title}
-            </a>
+            </Link>
           </h3>
 
           <p className="meal-card-meta">

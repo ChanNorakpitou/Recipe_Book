@@ -1,9 +1,9 @@
-"use client";
 
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 
-export default function ScrollHideHeader({ route }) {
+export default function ScrollHideHeader() {
     const { scrollY } = useScroll();
     const [hidden, setHidden] = useState(false);
 
@@ -60,21 +60,22 @@ export default function ScrollHideHeader({ route }) {
         >
             <div className="scroll-header-inner">
 
-                <a href="#/discover" className="brand-link">
-                    CookBook
-                </a>
+                <Link to="/discover" className="brand-link">
+                    Make-A-Meal
+                </Link>
 
                 <nav className="header-nav" aria-label="Main navigation">
                     {links.map(link => (
-                        <a
+                        <NavLink
                             key={link.path}
-                            href={`#${link.path}`}
-                            className={route === link.path ? "active" : ""}
-                            aria-current={route === link.path ? "page" : undefined}
+                            to={link.path}
+                            className={({ isActive }) =>
+                                isActive ? "active" : ""
+                        }
                         >
                             {link.label}
-                        </a>
-                    ))}
+                        </NavLink>
+                        ))}
                 </nav>
 
                 <button

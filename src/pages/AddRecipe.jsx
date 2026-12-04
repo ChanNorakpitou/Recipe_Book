@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRecipes } from "../context/RecipeContext";
-
+import { Link, useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export default function AddRecipe() {
   const { addCustomRecipe } = useRecipes();
@@ -11,6 +12,7 @@ export default function AddRecipe() {
   const [steps, setSteps] = useState("");
   const [photo, setPhoto] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   function handleImage(event) {
     const file = event.target.files?.[0];
@@ -47,7 +49,8 @@ export default function AddRecipe() {
       isCustom: true,
     };
     addCustomRecipe(recipe);
-    window.location.hash = "/liked";
+    toast.success("Recipe saved successfully!");
+    navigate("/liked");
   }
 
   return (
@@ -100,7 +103,7 @@ export default function AddRecipe() {
 
         {error && <p className="error-box" role="alert">{error}</p>}
         <div className="add-recipe-actions">
-          <a className="text-button" href="#/discover">Cancel</a>
+          <Link className="text-button" to="/discover">Cancel</Link>
           <button className="discover-btn" type="submit">Save recipe</button>
         </div>
       </form>

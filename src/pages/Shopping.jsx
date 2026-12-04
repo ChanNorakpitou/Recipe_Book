@@ -1,5 +1,6 @@
 import { useRecipes } from "../context/RecipeContext";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import usePersistentState from "../hooks/usePersistentState";
 
 function Shopping() {
@@ -190,7 +191,13 @@ function Shopping() {
 
                 <div className="shopping-list-header">
                     <h2>My shopping list</h2>
-
+                    <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setShowCompleted(current => !current)}
+                    >
+                        {showCompleted ? "Hide completed" : "Show completed"}
+                    </button>
                     <span>
                         {visibleRecipeGroups.length}{" "}
                         {visibleRecipeGroups.length === 1 ? "recipe" : "recipes"}
@@ -336,9 +343,9 @@ function Shopping() {
                            {totalIngredients > 0 ? "You've purchased all your ingrediants" : "Add recipes from the discover page or the weekly planner."}
                         </p>
 
-                        <a href="#/discover" className="shopping-browse-btn">
+                        <Link to="/discover" className="shopping-browse-btn">
                             Browse recipes
-                        </a>
+                        </Link>
 
                     </div>
 

@@ -1,4 +1,5 @@
 import { useRecipes } from "../context/RecipeContext";
+import { Link } from "react-router-dom";
 import MealCard from "../components/MealCard";
 
 export default function Liked() {
@@ -11,7 +12,6 @@ export default function Liked() {
         <h1 className="font-serif-editorial">Saved Recipes</h1>
         <p>Your favourite meals and personal creations.</p>
       </header>
-
 
       <section className="liked-section">
         <h2>Liked Recipes</h2>
@@ -27,9 +27,9 @@ export default function Liked() {
             <h3>No liked recipes yet</h3>
             <p>Browse Discover and save your favourite recipes.</p>
 
-            <a className="discover-btn" href="#/discover">
+            <Link className="discover-btn" to="/discover">
               Explore recipes
-            </a>
+            </Link>
           </div>
         )}
       </section>
@@ -48,9 +48,9 @@ export default function Liked() {
             <h3>No custom recipes added</h3>
             <p>Create and save your own recipes.</p>
 
-            <a className="discover-btn" href="#/add-recipe">
+            <Link className="discover-btn" to="/add-recipe">
               Add a recipe
-            </a>
+            </Link>
           </div>
         )}
       </section>

@@ -442,8 +442,8 @@
     cursor: pointer;
 }
 
-.meal-card .delete-recipe-btn:hover {
-    background: #c7453d;
+.card .delete-recipe-btn:hover {
+    background: var(--danger);
 }
 
 @media (max-width: 1100px) {

@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useEffect } from "react";
+import {Routes, Route, Navigate, useLocation} from "react-router-dom";
 
 import ScrollHideHeader from "./useScrollHideHeader";
 import Discover from "../pages/Discover";
@@ -8,56 +9,46 @@ import Shopping from "../pages/Shopping";
 import RecipeDetails from "../pages/RecipeDetails";
 import AddRecipe from "../pages/AddRecipe";
 
-import useRoute from "../hooks/useRoute";
-
-
 export default function AppLayout() {
-    const route = useRoute();
-    const mainRef = useRef(null);
+    const { pathname } = useLocation();
 
-
-    function renderPage() {
-        const detailMatch = route.match(/^\/recipe\/([^/]+)$/);
-
-        if (detailMatch) {
-            return (
-                <RecipeDetails
-                    recipeId={decodeURIComponent(detailMatch[1])}
-                />
-            );
-        }
-
-        switch (route) {
-            case "/liked":
-                return <Liked />;
-
-            case "/planner":
-                return <Planner />;
-
-            case "/shopping":
-                return <Shopping />;
-            
-            case "/add-recipe":
-                return <AddRecipe />;
-
-            default:
-                return <Discover />;
-        }
-    }
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
 
     return (
         <div className="app-shell">
 
-            <ScrollHideHeader route={route} />
+            <ScrollHideHeader />
 
-            <main
-                className="app-main"
-                ref={mainRef}
-                key={route}
-            >
-                {renderPage()}
+            <main className="app-main" key={pathname}>
+                <Routes>
+                    <Route
+                        path="/"
+                        element={<Navigate to="/discover" replace />}
+                    />
+
+                    <Route path="/discover" element={<Discover />} />
+
+                    <Route path="/liked" element={<Liked />} />
+
+                    <Route path="/planner" element={<Planner />} />
+
+                    <Route path="/shopping" element={<Shopping />} />
+
+                    <Route path="/add-recipe" element={<AddRecipe />} />
+
+                    <Route
+                        path="/recipe/:recipeId"
+                        element={<RecipeDetails />}
+                    />
+
+                    <Route
+                        path="*"
+                        element={<Navigate to="/discover" replace />}
+                    />
+                </Routes>
             </main>
-
 
         </div>
     );

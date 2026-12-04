@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { api, mealToRecipe } from "../mealdb_API";
+import { Link, useParams } from "react-router-dom";
 import { useRecipes } from "../context/RecipeContext";
 
-export default function RecipeDetails({ recipeId }) {
+export default function RecipeDetails() {
+    const { recipeId } = useParams();
     const { customRecipes } = useRecipes();
 
     const [recipe, setRecipe] = useState(null);
@@ -75,7 +77,7 @@ export default function RecipeDetails({ recipeId }) {
         return (
             <div className="saved-empty">
                 <h2>Recipe not found</h2>
-                <a href="#/liked">Back to Saved Recipes</a>
+                <Link to="/liked">Back to Saved Recipes</Link>
             </div>
         );
     }
@@ -83,14 +85,14 @@ export default function RecipeDetails({ recipeId }) {
     return (
         <section className="recipe-details-page">
 
-            <a
+            <Link
                 className="back-link"
-                href={recipe.isCustom ? "#/liked" : "#/discover"}
+                to={recipe.isCustom ? "/liked" : "/discover"}
             >
                 {recipe.isCustom
                     ? "← Back to Saved Recipes"
                     : "← Back to Discover"}
-            </a>
+            </Link>
 
             <div className="recipe-detail-hero">
 
